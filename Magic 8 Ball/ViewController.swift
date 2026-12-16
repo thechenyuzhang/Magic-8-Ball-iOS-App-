@@ -37,6 +37,7 @@ class ViewController: UIViewController {
     }
     
     override func motionEnded(_ motion: UIEventSubtype, with event: UIEvent?) {
+        guard motion == .motionShake else { return }
         // change the answer as well when the user stop shaking the app
         changeAnswer()
     }
