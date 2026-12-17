@@ -1,8 +1,6 @@
-# Magic 8 Ball · One answer per tap or shake
+# Magic 8 Ball · Did the shake register?
 
-This small UIKit exercise connects two input paths to one randomized answer. The answer button and a completed shake both call `changeAnswer`.
-
-## Two gestures, one behavior
+I made this UIKit exercise in 2018 to try a gesture beyond tapping. A shake is playful, but a visible Ask button also tells a first-time user how to get an answer. Both inputs lead to the same operation.
 
 ```text
 Ask button       ┐
@@ -10,22 +8,19 @@ Ask button       ┐
 Completed shake  ┘
 ```
 
-The shared function makes the two inputs comparable. To check the motion path, put a breakpoint in the handler and count calls for one completed shake. The visible answer alone can be misleading because a second draw can repeat the first image.
+[The controller](Magic%208%20Ball/ViewController.swift) accepts only a completed `.motionShake` on the motion path. It draws an integer from 0 through 4 and adds one to select [`ball1` through `ball5`](Magic%208%20Ball/Assets.xcassets).
 
-## Implementation
+The same picture can appear twice. To tell a repeated answer from a missed gesture, put a breakpoint in `changeAnswer` and count calls for one tap and one completed shake. The Swift sources parse and all five image sets are present. Physical motion input and the distribution of answers remain untested.
 
-Open [the Xcode project](Magic%208%20Ball.xcodeproj), inspect [the storyboard connections](Magic%208%20Ball/Base.lproj/Main.storyboard) and follow [the view controller](Magic%208%20Ball/ViewController.swift) into the image catalog.
+In the same series, [Xylophone](https://github.com/thechenyuzhang/Xylophone-iOS-App) maps a fixed input to a sound and [Dicee](https://github.com/thechenyuzhang/Dicee-iOS-App) updates two random images together.
 
-Tap Ask or simulate a shake in a compatible iOS simulator. The controller chooses one of five images. Two consecutive answers can legitimately match. Other kinds of motion are ignored.
+<details>
+<summary>Try the gestures and parse the source</summary>
 
-## Local check
+Open [the Xcode project](Magic%208%20Ball.xcodeproj) and inspect the [storyboard connections](Magic%208%20Ball/Base.lproj/Main.storyboard). In a compatible simulator, tap Ask and then simulate a shake. A deterministic test could supply a fixed image sequence to both paths.
 
 ```sh
 swiftc -frontend -parse "Magic 8 Ball"/*.swift
 ```
 
-## Verification and limits
-
-The source parses and the five numbered image sets are present. These checks cover source and resources. Device input and the distribution of repeated draws were not tested.
-
-A useful extension would make the choice of image injectable in a test. A fixed sequence could then verify that the button and motion path display exactly the same answers for the same draws.
+</details>
